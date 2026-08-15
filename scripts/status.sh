@@ -331,33 +331,37 @@ function get_status() {
         MIRROR="https://gh-proxy.com/"
     fi
     install_tool
-    rm -f *-unknown-*.zip stat_*
     cd /tmp || exit
+
+    local target="${arch}-unknown-linux-musl"
+    local archive="ServerStatus-${target}.zip"
+    rm -f "$archive" stat_server stat_client config.toml
+
+    wget --no-check-certificate -q "${MIRROR}https://github.com/Rutenioum/ServerStatus-Rust/releases/latest/download/${archive}"
 
     # 判断为空或者 "-a" "--all"，为空可以兼容前面的函数功能
     if [ -z "$1" ] || [ "$1" = "-a" ] || [ "$1" = "--all" ]; then
-        wget --no-check-certificate -q "${MIRROR}https://github.com/Rutenioum/ServerStatus-Rust/releases/latest/download/server-${arch}-unknown-linux-musl.zip"
-        wget --no-check-certificate -q "${MIRROR}https://github.com/Rutenioum/ServerStatus-Rust/releases/latest/download/client-${arch}-unknown-linux-musl.zip"
-        unzip -o server-${arch}-unknown-linux-musl.zip
-        unzip -o client-${arch}-unknown-linux-musl.zip
+        unzip -jo "$archive" \
+            "target/${target}/release/stat_server" \
+            "target/${target}/release/stat_client" \
+            "config.toml" \
+            -d /tmp
     elif [ "$1" = "-s" ] || [ "$1" = "--server" ]; then
-        wget --no-check-certificate -q "${MIRROR}https://github.com/Rutenioum/ServerStatus-Rust/releases/latest/download/server-${arch}-unknown-linux-musl.zip"
-        unzip -o server-${arch}-unknown-linux-musl.zip
+        unzip -jo "$archive" \
+            "target/${target}/release/stat_server" \
+            "config.toml" \
+            -d /tmp
     elif [ "$1" = "-c" ] || [ "$1" = "--client" ]; then
-        wget --no-check-certificate -q "${MIRROR}https://github.com/Rutenioum/ServerStatus-Rust/releases/latest/download/client-${arch}-unknown-linux-musl.zip"
-        unzip -o client-${arch}-unknown-linux-musl.zip
+        unzip -jo "$archive" \
+            "target/${target}/release/stat_client" \
+            -d /tmp
     else
         echo "无效的参数"
         exit 1
     fi
 
-    # 验证文件是否成功解压
-    if [ $? -eq 0 ]; then
-        echo "文件下载和解压成功！"
-    else
-        echo "文件下载或解压失败！"
-        exit 1
-    fi
+    rm -f "$archive"
+    echo "文件下载和解压成功！"
 }
 
 

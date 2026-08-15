@@ -7,17 +7,24 @@ cd ${WORKSPACE}
 
 # 下载, arm 机器替换 x86_64 为 aarch64
 OS_ARCH="x86_64"
+TARGET="${OS_ARCH}-unknown-linux-musl"
+ARCHIVE="ServerStatus-${TARGET}.zip"
 latest_version=$(curl -m 10 -sL "https://api.github.com/repos/Rutenioum/ServerStatus-Rust/releases/latest" | grep "tag_name" | head -n 1 | awk -F ":" '{print $2}' | sed 's/\"//g;s/,//g;s/ //g')
 
-wget --no-check-certificate -qO "server-${OS_ARCH}-unknown-linux-musl.zip"  "https://github.com/Rutenioum/ServerStatus-Rust/releases/download/${latest_version}/server-${OS_ARCH}-unknown-linux-musl.zip"
-wget --no-check-certificate -qO "client-${OS_ARCH}-unknown-linux-musl.zip"  "https://github.com/Rutenioum/ServerStatus-Rust/releases/download/${latest_version}/client-${OS_ARCH}-unknown-linux-musl.zip"
-
-unzip -o "server-${OS_ARCH}-unknown-linux-musl.zip"
-unzip -o "client-${OS_ARCH}-unknown-linux-musl.zip"
+wget --no-check-certificate -qO "${ARCHIVE}" "https://github.com/Rutenioum/ServerStatus-Rust/releases/download/${latest_version}/${ARCHIVE}"
+unzip -jo "${ARCHIVE}" \
+    "target/${TARGET}/release/stat_server" \
+    "target/${TARGET}/release/stat_client" \
+    "config.toml" \
+    -d "${WORKSPACE}"
+rm -f "${ARCHIVE}"
+chmod +x stat_server stat_client
 
 # systemd service
-mv -v stat_server.service /etc/systemd/system/stat_server.service
-mv -v stat_client.service /etc/systemd/system/stat_client.service
+wget --no-check-certificate -qO /etc/systemd/system/stat_server.service \
+    "https://raw.githubusercontent.com/Rutenioum/ServerStatus-Rust/master/systemd/stat_server.service"
+wget --no-check-certificate -qO /etc/systemd/system/stat_client.service \
+    "https://raw.githubusercontent.com/Rutenioum/ServerStatus-Rust/master/systemd/stat_client.service"
 
 systemctl daemon-reload
 

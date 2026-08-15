@@ -26,3 +26,5 @@ sync.sh
 .server_status_sys_id
 venv
 tls
+
+docs/superpowers

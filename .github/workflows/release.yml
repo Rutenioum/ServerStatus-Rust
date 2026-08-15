@@ -84,11 +84,6 @@ jobs:
           apt-get update -y -qq
           apt-get install -y -qq protobuf-compiler zip git llvm
 
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.platform.target }}
-
       - name: Build release
         run: cargo build --release --locked --target ${{ matrix.platform.target }}
 
