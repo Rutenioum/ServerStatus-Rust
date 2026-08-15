@@ -104,7 +104,7 @@ impl StatsMgr {
                     {
                         srv.last_network_in = last_network_in;
                         srv.last_network_out = last_network_out;
-                        trace!("{} => last in/out ({}/{}))", &name, last_network_in, last_network_out);
+                        trace!("{} => last in/out ({}/{}))", name, last_network_in, last_network_out);
                     }
 
                     if let (
@@ -126,7 +126,7 @@ impl StatsMgr {
                             srv.daily_base_date = today;
                             trace!(
                                 "{} => daily base ({}/{})",
-                                &name,
+                                name,
                                 srv.daily_network_in_base,
                                 srv.daily_network_out_base
                             );
@@ -322,7 +322,7 @@ impl StatsMgr {
                 }
 
                 if let Ok(mut host_stat_map) = stat_map.lock() {
-                    for (_, stat) in host_stat_map.iter_mut() {
+                    for stat in host_stat_map.values_mut() {
                         if stat.disabled {
                             resp.servers.push(Arc::clone(stat));
                             continue;
