@@ -11,7 +11,7 @@ export function ServerTable({ stats }: { stats: StatsResponse }) {
     );
   };
 
-  const common = "mx-auto items-stretch gap-x-4 pl-2 text-[11px] leading-[15px] md:text-sm lg:text-base";
+  const common = "mx-auto items-stretch gap-x-4 pl-2 text-[11px] leading-5 md:text-sm lg:text-base";
 
   return (
     <div className="mx-auto min-w-min flex-1">

@@ -29,7 +29,7 @@ export function ServerRow({ host, index, expanded, onToggle }: ServerRowProps) {
   const online = host.online4 || host.online6;
   const dailyIn = host.daily_network_in ?? 0;
   const dailyOut = host.daily_network_out ?? 0;
-  const common = "mx-auto items-stretch gap-x-4 pl-2 text-[11px] leading-[15px] md:text-sm lg:text-base";
+  const common = "mx-auto items-stretch gap-x-4 pl-2 text-[11px] leading-5 md:text-sm lg:text-base";
   const border = index > 0
     ? "border-t border-dashed border-slate-400/75 font-normal dark:border-solid dark:border-white"
     : "";
@@ -79,7 +79,7 @@ export function ServerRow({ host, index, expanded, onToggle }: ServerRowProps) {
       >
         <td colSpan={13}>
           <div
-            className={`grid w-11/12 grid-cols-12 items-center space-x-1 overflow-hidden text-center transition-all duration-500 ease-out md:duration-[450ms] ${detailVisible ? "max-h-64" : "max-h-0"}`}
+            className={`grid w-11/12 grid-cols-12 items-center gap-x-1 gap-y-1 overflow-hidden text-center transition-all duration-500 ease-out md:duration-[450ms] ${detailVisible ? "max-h-80" : "max-h-0"}`}
           >
             <div className="col-start-1 col-end-7 text-right">负载:</div>
             <div className="col-start-7 col-end-13 text-left">

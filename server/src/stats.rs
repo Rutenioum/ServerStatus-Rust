@@ -43,6 +43,11 @@ fn timestamp_date_key(timestamp: u64) -> Option<u32> {
         .map(|dt| date_key(dt.year(), dt.month(), dt.day()))
 }
 
+fn apply_runtime_metadata(stat: &mut HostStat) {
+    stat.cpu_num = stat.sys_info.as_ref().map_or(0, |info| info.cpu_num);
+    stat.boot_time = stat.latest_ts.saturating_sub(stat.uptime);
+}
+
 fn apply_daily_traffic(info: &mut Host, stat: &mut HostStat, today: u32) {
     if stat.vnstat && (stat.daily_network_in > 0 || stat.daily_network_out > 0) {
         info.daily_network_in_base = stat.network_in.saturating_sub(stat.daily_network_in);
@@ -251,6 +256,8 @@ impl StatsMgr {
                         }
 
                         apply_daily_traffic(info, stat_t, current_date_key());
+
+                        apply_runtime_metadata(stat_t);
 
                         // uptime str
                         let day = stat_t.uptime / (3600 * 24);
@@ -475,9 +482,28 @@ impl StatsMgr {
 
 #[cfg(test)]
 mod tests {
-    use super::apply_daily_traffic;
+    use super::{apply_daily_traffic, apply_runtime_metadata};
     use crate::config::Host;
     use crate::payload::HostStat;
+    use stat_common::server_status::SysInfo;
+
+    #[test]
+    fn runtime_metadata_exposes_cpu_count_and_boot_time() {
+        let mut stat = HostStat {
+            uptime: 3_600,
+            latest_ts: 1_786_608_000,
+            sys_info: Some(SysInfo {
+                cpu_num: 4,
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+
+        apply_runtime_metadata(&mut stat);
+
+        assert_eq!(stat.cpu_num, 4);
+        assert_eq!(stat.boot_time, 1_786_604_400);
+    }
 
     #[test]
     fn daily_traffic_uses_same_day_baseline() {

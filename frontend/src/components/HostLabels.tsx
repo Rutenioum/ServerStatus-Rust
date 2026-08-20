@@ -1,4 +1,5 @@
 import type { HostStat } from "../types";
+import { formatBytes, formatDate } from "../utils/format";
 
 const OS_FILES: Record<string, string> = {
   centos: "centos.svg",
@@ -25,17 +26,6 @@ function parseLabels(labels: string): Map<string, string> {
   return parsed;
 }
 
-function ServerIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 text-amber-500 dark:text-yellow-400" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <rect x="3" y="4" width="18" height="6" rx="2" />
-      <rect x="3" y="14" width="18" height="6" rx="2" />
-      <circle cx="17" cy="7" r="0.8" fill="currentColor" />
-      <circle cx="17" cy="17" r="0.8" fill="currentColor" />
-    </svg>
-  );
-}
-
 function ChipIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -58,26 +48,28 @@ export function HostLabels({ host }: { host: HostStat }) {
   const labels = parseLabels(host.labels ?? "");
   const os = labels.get("os") ?? "";
   const osFile = OS_FILES[os] ?? OS_FILES.linux;
+  const runtimeSpec = host.cpu_num && host.cpu_num > 0
+    ? `${host.cpu_num}C/${formatBytes(1024 * host.memory_total, 0, host.si)}/${formatBytes(host.hdd_total * (host.si ? 1_000_000 : 1_048_576), 0, host.si)}`
+    : "";
+  const spec = labels.get("spec") ?? runtimeSpec;
+  const runtimeDate = host.boot_time && host.boot_time > 0
+    ? formatDate(new Date(host.boot_time * 1000))
+    : "";
+  const date = labels.get("ndd") ?? runtimeDate;
 
   return (
     <div className="flex items-center justify-center space-x-1">
       {os && <img className="h-5 w-5 rounded" src={`static/os/${osFile}`} alt={os} />}
-      {host.gid && (
-        <>
-          <ServerIcon />
-          <span>{host.gid}</span>
-        </>
-      )}
-      {labels.has("spec") && (
+      {spec && (
         <>
           <ChipIcon />
-          <span>{labels.get("spec")}</span>
+          <span>{spec}</span>
         </>
       )}
-      {labels.has("ndd") && (
+      {date && (
         <>
           <CalendarIcon />
-          <span>{labels.get("ndd")}</span>
+          <span>{date}</span>
         </>
       )}
     </div>

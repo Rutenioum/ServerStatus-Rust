@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatClock, formatTrafficPair } from "./format";
+import { formatBytes, formatClock, formatDate, formatTrafficPair } from "./format";
 
 const onlineHost = { online4: true, online6: false, si: false };
 
@@ -18,6 +18,12 @@ describe("formatBytes", () => {
 describe("formatClock", () => {
   it("formats browser-local time as HH:mm:ss", () => {
     expect(formatClock(new Date(2026, 7, 20, 9, 8, 7))).toBe("09:08:07");
+  });
+});
+
+describe("formatDate", () => {
+  it("formats browser-local date as YYYY/MM/DD", () => {
+    expect(formatDate(new Date(2026, 7, 20, 9, 8, 7))).toBe("2026/08/20");
   });
 });
 

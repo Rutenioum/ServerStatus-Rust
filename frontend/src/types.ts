@@ -36,6 +36,8 @@ export interface HostStat {
   swap_used: number;
   hdd_total: number;
   hdd_used: number;
+  cpu_num?: number;
+  boot_time?: number;
   labels: string;
   custom: string;
   gid: string;

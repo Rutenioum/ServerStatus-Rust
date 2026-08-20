@@ -70,4 +70,34 @@ describe("ServerTable", () => {
     expect(html).toContain("↑ 4.8M");
     expect(html).toContain("↓ 9.5M");
   });
+
+  it("keeps server rows and expanded details readable at desktop font sizes", () => {
+    const html = renderToStaticMarkup(<ServerTable stats={stats} />);
+    expect(html).toContain('id="r-0" class="mx-auto items-stretch gap-x-4 pl-2 text-[11px] leading-5 md:text-sm lg:text-base');
+    expect(html).toContain('id="r-0-expand" class="mx-auto items-stretch gap-x-4 pl-2 text-[11px] leading-5 md:text-sm lg:text-base');
+    expect(html).toContain("grid w-11/12 grid-cols-12 items-center gap-x-1 gap-y-1");
+  });
+
+  it("shows runtime hardware spec and boot date instead of the dynamic group id", () => {
+    const bootTime = Math.floor(new Date(2026, 7, 20, 8, 0, 0).getTime() / 1000);
+    const detailedStats = {
+      ...stats,
+      servers: [
+        {
+          ...stats.servers[0],
+          labels: "os=ubuntu",
+          gid: "g2",
+          cpu_num: 2,
+          boot_time: bootTime,
+          memory_total: 2 * 1024 * 1024,
+          hdd_total: 20 * 1024,
+        },
+      ],
+    };
+
+    const html = renderToStaticMarkup(<ServerTable stats={detailedStats} />);
+    expect(html).toContain("2C/2G/20G");
+    expect(html).toContain("2026/08/20");
+    expect(html).not.toContain(">g2<");
+  });
 });

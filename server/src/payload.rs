@@ -76,6 +76,11 @@ pub struct HostStat {
     pub hdd_total: u64,
     pub hdd_used: u64,
 
+    #[serde(default)]
+    pub cpu_num: u32,
+    #[serde(default)]
+    pub boot_time: u64,
+
     #[serde(skip_deserializing)]
     pub labels: String,
     #[serde(skip_deserializing)]

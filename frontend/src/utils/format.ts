@@ -38,6 +38,10 @@ export function formatClock(date: Date): string {
   return `${padTwoDigits(date.getHours())}:${padTwoDigits(date.getMinutes())}:${padTwoDigits(date.getSeconds())}`;
 }
 
+export function formatDate(date: Date): string {
+  return `${date.getFullYear()}/${padTwoDigits(date.getMonth() + 1)}/${padTwoDigits(date.getDate())}`;
+}
+
 export function formatTimestamp(timestampSeconds: number): string {
   const date = new Date(timestampSeconds * 1000);
   return `${date.getFullYear()}-${padTwoDigits(date.getMonth() + 1)}-${padTwoDigits(date.getDate())} ${formatClock(date)}`;
