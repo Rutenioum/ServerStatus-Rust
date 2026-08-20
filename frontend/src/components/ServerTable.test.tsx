@@ -61,10 +61,13 @@ describe("ServerTable", () => {
     expect(html.indexOf("日流量 ↓|↑")).toBeLessThan(html.indexOf("月流量 ↓|↑"));
   });
 
-  it("renders separate daily, monthly and total traffic detail labels", () => {
+  it("keeps cumulative traffic out of the table header and in node details", () => {
     const html = renderToStaticMarkup(<ServerTable stats={stats} />);
+    expect(html).not.toContain("总流量 ↓|↑");
     expect(html).toContain("日流量:");
     expect(html).toContain("月流量:");
-    expect(html).toContain("总流量:");
+    expect(html).toContain("累计总流量:");
+    expect(html).toContain("↑ 4.8M");
+    expect(html).toContain("↓ 9.5M");
   });
 });

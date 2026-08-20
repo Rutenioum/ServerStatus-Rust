@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatTrafficPair } from "./format";
+import { formatBytes, formatClock, formatTrafficPair } from "./format";
 
 const onlineHost = { online4: true, online6: false, si: false };
 
@@ -12,6 +12,12 @@ describe("formatBytes", () => {
   it("uses SI units when requested", () => {
     expect(formatBytes(1000, 1, true)).toBe("1.0K");
     expect(formatBytes(1_000_000, 1, true)).toBe("1.0M");
+  });
+});
+
+describe("formatClock", () => {
+  it("formats browser-local time as HH:mm:ss", () => {
+    expect(formatClock(new Date(2026, 7, 20, 9, 8, 7))).toBe("09:08:07");
   });
 });
 

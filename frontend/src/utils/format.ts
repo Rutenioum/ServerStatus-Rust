@@ -32,8 +32,13 @@ export function formatTrafficPair(
   ];
 }
 
+const padTwoDigits = (value: number) => `${value}`.padStart(2, "0");
+
+export function formatClock(date: Date): string {
+  return `${padTwoDigits(date.getHours())}:${padTwoDigits(date.getMinutes())}:${padTwoDigits(date.getSeconds())}`;
+}
+
 export function formatTimestamp(timestampSeconds: number): string {
   const date = new Date(timestampSeconds * 1000);
-  const pad = (value: number) => `${value}`.padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  return `${date.getFullYear()}-${padTwoDigits(date.getMonth() + 1)}-${padTwoDigits(date.getDate())} ${formatClock(date)}`;
 }

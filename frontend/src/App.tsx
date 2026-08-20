@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchStats } from "./api/stats";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { Overview } from "./components/Overview";
 import { ServerTable } from "./components/ServerTable";
 import type { StatsResponse } from "./types";
 
@@ -28,6 +29,7 @@ export default function App() {
         <Header />
       </div>
       <div id="body" className="container mx-auto -mt-[20px] h-auto w-full max-w-7xl dark:bg-slate-700 md:-mt-[32px]">
+        <Overview servers={stats.servers} />
         <ServerTable stats={stats} />
       </div>
       <Footer />

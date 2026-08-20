@@ -68,9 +68,6 @@ export function ServerRow({ host, index, expanded, onToggle }: ServerRowProps) {
         <td className="w-44 min-w-min md:w-36 md:min-w-[9rem]">
           <TrafficCell host={host} download={host.network_rx} upload={host.network_tx} />
         </td>
-        <td className="hidden w-36 min-w-[9rem] md:table-cell">
-          <TrafficCell host={host} download={host.network_in} upload={host.network_out} />
-        </td>
         <td className="w-24 pl-2"><UsageBar host={host} kind="cpu" /></td>
         <td className="w-24 pl-2"><UsageBar host={host} kind="mem" /></td>
         <td className="w-24 pr-px pl-2 lg:pr-0"><UsageBar host={host} kind="hdd" /></td>
@@ -80,7 +77,7 @@ export function ServerRow({ host, index, expanded, onToggle }: ServerRowProps) {
         id={`r-${index}-expand`}
         className={`${common} font-mono font-normal transition-all duration-500 ease-out md:duration-[450ms] ${detailVisible ? "visible" : "collapse"}`}
       >
-        <td colSpan={14}>
+        <td colSpan={13}>
           <div
             className={`grid w-11/12 grid-cols-12 items-center space-x-1 overflow-hidden text-center transition-all duration-500 ease-out md:duration-[450ms] ${detailVisible ? "max-h-64" : "max-h-0"}`}
           >
@@ -127,9 +124,10 @@ export function ServerRow({ host, index, expanded, onToggle }: ServerRowProps) {
                 compact
               />
             </div>
-            <div className="col-start-1 col-end-7 text-right md:hidden">总流量:</div>
-            <div className="col-start-7 col-end-13 text-left md:hidden">
-              <TrafficCell host={host} download={host.network_in} upload={host.network_out} compact />
+            <div className="col-start-1 col-end-7 text-right">累计总流量:</div>
+            <div className="col-start-7 col-end-13 flex flex-wrap gap-x-3 text-left">
+              <span>↑ {formatBytes(host.network_out, 1, host.si)}</span>
+              <span>↓ {formatBytes(host.network_in, 1, host.si)}</span>
             </div>
             <div className="col-start-2 col-end-13 flex items-center justify-center space-x-1">
               <div className="text-red-400 dark:text-white">#{index}</div>

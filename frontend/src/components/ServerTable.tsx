@@ -29,7 +29,6 @@ export function ServerTable({ stats }: { stats: StatsResponse }) {
                 <th className="hidden md:table-cell">日流量 ↓|↑</th>
                 <th className="hidden md:table-cell">月流量 ↓|↑</th>
                 <th>网络 ↓|↑</th>
-                <th className="hidden md:table-cell">总流量 ↓|↑</th>
                 <th>处理器</th>
                 <th>内存</th>
                 <th>硬盘</th>
