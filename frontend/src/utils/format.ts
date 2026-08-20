@@ -17,6 +17,18 @@ export function formatBytes(value: number, decimals = 2, si = false): string {
   return `${value.toFixed(decimals)}B`;
 }
 
+export function formatNominalCapacity(value: number, si = false): string {
+  const base = si ? 1000 : 1024;
+  const gib = value / base ** 3;
+  const nextWholeGib = Math.ceil(gib);
+
+  if (nextWholeGib >= 1 && (nextWholeGib - gib) / nextWholeGib <= 0.15) {
+    return `${nextWholeGib}G`;
+  }
+
+  return formatBytes(value, 0, si);
+}
+
 export function formatTrafficPair(
   host: TrafficHostState,
   download: number,

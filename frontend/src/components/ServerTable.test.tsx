@@ -78,7 +78,7 @@ describe("ServerTable", () => {
     expect(html).toContain("grid w-11/12 grid-cols-12 items-center gap-x-1 gap-y-1");
   });
 
-  it("shows runtime hardware spec and boot date instead of the dynamic group id", () => {
+  it("shows nominal runtime hardware spec and boot date instead of the dynamic group id", () => {
     const bootTime = Math.floor(new Date(2026, 7, 20, 8, 0, 0).getTime() / 1000);
     const detailedStats = {
       ...stats,
@@ -89,15 +89,40 @@ describe("ServerTable", () => {
           gid: "g2",
           cpu_num: 2,
           boot_time: bootTime,
-          memory_total: 2 * 1024 * 1024,
-          hdd_total: 20 * 1024,
+          memory_total: 1.92 * 1024 * 1024,
+          hdd_total: 29.17 * 1024,
         },
       ],
     };
 
     const html = renderToStaticMarkup(<ServerTable stats={detailedStats} />);
-    expect(html).toContain("2C/2G/20G");
+    expect(html).toContain("2C/2G/30G");
+    expect(html).toContain("1.92G");
     expect(html).toContain("2026/08/20");
     expect(html).not.toContain(">g2<");
+  });
+
+  it("preserves configured spec and due-date labels and uses the original colored icons", () => {
+    const labeledStats = {
+      ...stats,
+      servers: [
+        {
+          ...stats.servers[0],
+          labels: "os=ubuntu;spec=1C/2G/20G;ndd=2027/03/05",
+          cpu_num: 8,
+          memory_total: 8 * 1024 * 1024,
+          hdd_total: 80 * 1024,
+        },
+      ],
+    };
+
+    const html = renderToStaticMarkup(<ServerTable stats={labeledStats} />);
+    expect(html).toContain("1C/2G/20G");
+    expect(html).toContain("2027/03/05");
+    expect(html).not.toContain("8C/8G/80G");
+    expect(html).toContain("#FF9800");
+    expect(html).toContain("#4CAF50");
+    expect(html).toContain("#F44336");
+    expect(html).toContain("#CFD8DC");
   });
 });
