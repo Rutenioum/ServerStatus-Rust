@@ -1,9 +1,7 @@
 name: Docker
 
 on:
-  push:
-    tags:
-      - "v*"
+  # Automatic tag builds are paused. Publish locally with scripts/publish-ghcr.sh.
   workflow_dispatch:
 
 permissions:
