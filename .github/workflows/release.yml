@@ -42,23 +42,35 @@ jobs:
           strip target/${{ matrix.platform.target }}/release/stat_client
         shell: bash
 
-      - name: Zip Release
+      - name: Prepare release assets
+        run: cp config.toml target/${{ matrix.platform.target }}/release/
+
+      - name: Zip Release - Server
         uses: TheDoctor0/zip-release@0.7.6
         with:
           type: zip
-          filename: ServerStatus-${{ matrix.platform.target }}.zip
-          directory: ./
+          filename: server-${{ matrix.platform.target }}.zip
+          directory: target/${{ matrix.platform.target }}/release/
           path: |
-            target/${{ matrix.platform.target }}/release/stat_server
-            target/${{ matrix.platform.target }}/release/stat_client
+            stat_server
             config.toml
+
+      - name: Zip Release - Client
+        uses: TheDoctor0/zip-release@0.7.6
+        with:
+          type: zip
+          filename: client-${{ matrix.platform.target }}.zip
+          directory: target/${{ matrix.platform.target }}/release/
+          path: stat_client
 
       - name: Upload binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          files: ServerStatus-${{ matrix.platform.target }}.zip
+          files: |
+            target/${{ matrix.platform.target }}/release/server-${{ matrix.platform.target }}.zip
+            target/${{ matrix.platform.target }}/release/client-${{ matrix.platform.target }}.zip
           generate_release_notes: true
           draft: false
 
@@ -96,23 +108,35 @@ jobs:
             target/${{ matrix.platform.target }}/release/stat_client
           args: --best --lzma
 
-      - name: Zip Release
+      - name: Prepare release assets
+        run: cp config.toml target/${{ matrix.platform.target }}/release/
+
+      - name: Zip Release - Server
         uses: TheDoctor0/zip-release@0.7.6
         with:
           type: zip
-          filename: ServerStatus-${{ matrix.platform.target }}.zip
-          directory: ./
+          filename: server-${{ matrix.platform.target }}.zip
+          directory: target/${{ matrix.platform.target }}/release/
           path: |
-            target/${{ matrix.platform.target }}/release/stat_server
-            target/${{ matrix.platform.target }}/release/stat_client
+            stat_server
             config.toml
+
+      - name: Zip Release - Client
+        uses: TheDoctor0/zip-release@0.7.6
+        with:
+          type: zip
+          filename: client-${{ matrix.platform.target }}.zip
+          directory: target/${{ matrix.platform.target }}/release/
+          path: stat_client
 
       - name: Upload binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          files: ServerStatus-${{ matrix.platform.target }}.zip
+          files: |
+            target/${{ matrix.platform.target }}/release/server-${{ matrix.platform.target }}.zip
+            target/${{ matrix.platform.target }}/release/client-${{ matrix.platform.target }}.zip
           generate_release_notes: true
           draft: false
 
@@ -185,19 +209,31 @@ jobs:
           cp config.toml ./assets/
         shell: bash
 
-      - name: Zip Release
+      - name: Zip Release - Server
         uses: TheDoctor0/zip-release@0.7.6
         with:
           type: zip
-          filename: ServerStatus-${{ matrix.platform.target }}.zip
+          filename: server-${{ matrix.platform.target }}.zip
           directory: ./assets/
-          path: .
+          path: |
+            stat_server${{matrix.platform.suffix}}
+            config.toml
+
+      - name: Zip Release - Client
+        uses: TheDoctor0/zip-release@0.7.6
+        with:
+          type: zip
+          filename: client-${{ matrix.platform.target }}.zip
+          directory: ./assets/
+          path: stat_client${{matrix.platform.suffix}}
 
       - name: Upload binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          files: ./assets/ServerStatus-${{ matrix.platform.target }}.zip
+          files: |
+            ./assets/server-${{ matrix.platform.target }}.zip
+            ./assets/client-${{ matrix.platform.target }}.zip
           generate_release_notes: true
           draft: false
