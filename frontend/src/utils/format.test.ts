@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatClock, formatDate, formatNominalCapacity, formatTrafficPair } from "./format";
+import { formatBytes, formatClock, formatDate, formatTrafficPair } from "./format";
 
 const onlineHost = { online4: true, online6: false, si: false };
 
@@ -24,18 +24,6 @@ describe("formatClock", () => {
 describe("formatDate", () => {
   it("formats browser-local date as YYYY/MM/DD", () => {
     expect(formatDate(new Date(2026, 7, 20, 9, 8, 7))).toBe("2026/08/20");
-  });
-});
-
-describe("formatNominalCapacity", () => {
-  it("rounds near-whole GiB capacities up to their nominal size", () => {
-    expect(formatNominalCapacity(1.92 * 1024 ** 3, false)).toBe("2G");
-    expect(formatNominalCapacity(29.17 * 1024 ** 3, false)).toBe("30G");
-    expect(formatNominalCapacity(895 * 1024 ** 2, false)).toBe("1G");
-  });
-
-  it("keeps genuinely sub-gigabyte capacities in megabytes", () => {
-    expect(formatNominalCapacity(512 * 1024 ** 2, false)).toBe("512M");
   });
 });
 

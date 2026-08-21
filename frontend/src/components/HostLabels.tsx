@@ -1,5 +1,5 @@
 import type { HostStat } from "../types";
-import { formatDate, formatNominalCapacity } from "../utils/format";
+import { formatBytes, formatDate } from "../utils/format";
 
 const OS_FILES: Record<string, string> = {
   centos: "centos.svg",
@@ -63,7 +63,7 @@ export function HostLabels({ host }: { host: HostStat }) {
   const os = labels.get("os") ?? "";
   const osFile = OS_FILES[os] ?? OS_FILES.linux;
   const runtimeSpec = host.cpu_num && host.cpu_num > 0
-    ? `${host.cpu_num}C/${formatNominalCapacity(1024 * host.memory_total, host.si)}/${formatNominalCapacity(host.hdd_total * (host.si ? 1_000_000 : 1_048_576), host.si)}`
+    ? `${host.cpu_num}C/${formatBytes(1024 * host.memory_total, 2, host.si)}/${formatBytes(host.hdd_total * (host.si ? 1_000_000 : 1_048_576), 2, host.si)}`
     : "";
   const spec = labels.get("spec") ?? runtimeSpec;
   const runtimeDate = host.boot_time && host.boot_time > 0
