@@ -112,12 +112,7 @@ function download_client() {
 
     say "start download the stat_client"
 
-    if [ "${SSR_CN}" = true ]; then
-        say "using cn mirror: coding.net"
-        wget --no-check-certificate -qO "client-${arch}-unknown-linux-musl.zip" "https://d0ge-generic.pkg.coding.net/ServerStatus-Rust/releases/client-${arch}-unknown-linux-musl-v{{pkg_version}}.zip?version=v{{pkg_version}}"
-    else
-        wget --no-check-certificate -qO "client-${arch}-unknown-linux-musl.zip" "https://github.com/zdz/ServerStatus-Rust/releases/download/v{{pkg_version}}/client-${arch}-unknown-linux-musl.zip"
-    fi
+    wget --no-check-certificate -qO "client-${arch}-unknown-linux-musl.zip" "https://github.com/Rutenioum/ServerStatus-Rust/releases/download/v{{pkg_version}}/client-${arch}-unknown-linux-musl.zip"
 
     say "download stat_client succ"
 

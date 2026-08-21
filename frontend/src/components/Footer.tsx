@@ -11,7 +11,7 @@ export function Footer() {
     <div id="footer" className="flex w-full items-center justify-center pt-4 pb-4 dark:bg-slate-700">
       <GithubIcon />
       <p className="pl-1 text-indigo-800 dark:text-green-400">
-        <a href="https://github.com/zdz/ServerStatus-Rust" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/Rutenioum/ServerStatus-Rust" target="_blank" rel="noopener noreferrer">
           ServerStatus-Rust
         </a>
       </p>
