@@ -165,7 +165,7 @@ pub struct Args {
         short = 'e',
         long = "exclude-iface",
         env = "SSR_EXCLUDE_IFACE",
-        default_value = "lo,docker,vnet,veth,vmbr,kube,br-",
+        default_value = "lo,docker,vnet,veth,vmbr,kube,br-,ifb",
         value_delimiter = ',',
         help = "exclude iface"
     )]

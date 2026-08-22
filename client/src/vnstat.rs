@@ -203,6 +203,22 @@ mod tests {
     use crate::Args;
 
     #[test]
+    fn test_default_iface_filter_excludes_ifb_devices() {
+        let args = Args::parse_from(["stat_client"]);
+
+        assert!(args.skip_iface("ifb0"));
+        assert!(args.skip_iface("ifb1"));
+    }
+
+    #[test]
+    fn test_explicit_iface_overrides_default_ifb_exclusion() {
+        let args = Args::parse_from(["stat_client", "--iface", "ifb0"]);
+
+        assert!(!args.skip_iface("ifb0"));
+        assert!(args.skip_iface("eth0"));
+    }
+
+    #[test]
     fn test_calc_traffic_includes_current_day_v2() {
         let now = Local::now();
         let j = VnstatJson {

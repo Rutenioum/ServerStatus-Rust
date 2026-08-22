@@ -407,7 +407,7 @@ OPTIONS:
 --alias         # 动态注册模式下，指定主机的展示名字
 # 总流量，网卡流量/网速统计
 -i, --iface         # 非空时，只统计指定网口
--e, --exclude-iface # 排除指定网口，默认排除 "lo,docker,vnet,veth,vmbr,kube,br-"
+-e, --exclude-iface # 排除指定网口，默认排除 "lo,docker,vnet,veth,vmbr,kube,br-,ifb"
 ```
 
 ### 4.2 Python 版 Client
